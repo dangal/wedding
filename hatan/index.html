@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>החתן במעצר</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dce5ec">
+<meta property="og:title" content="החתן במעצר. אין החזרות.">
+<meta property="og:description" content="הודעה רשמית ממשפחת הכלה">
+<meta property="og:image" content="https://dangal.github.io/wedding/hatan/icon.png">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--wall:#dce5ec;--line:#a9bac7;--ink:#14202b;--tape:#ffd400;--red:#c4162a;--suit:#263873;color-scheme:light}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}body{margin:0;background:var(--wall);color:var(--ink);font:400 18px/1.55 Rubik,Arial,sans-serif}
+h1,h2{font-family:Karantina,Rubik,sans-serif;font-weight:700;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(4rem,19vw,7.5rem);text-align:center;padding:22px 16px 6px}
+h2{font-size:clamp(2.9rem,11vw,4.4rem);margin-bottom:14px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+main section{max-width:620px;margin:auto;padding:52px 20px 0}
+.wall{position:relative;height:min(118vw,540px);background:linear-gradient(var(--line) 2px,transparent 2px) 0 0/100% 14.285%;border-bottom:10px solid #8fa3b2}
+.wall svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;aspect-ratio:400/470;max-width:none}
+.cm{position:absolute;inset:0 auto 0 0;width:calc(50vw - 0px);max-width:310px;margin:0;pointer-events:none;font:700 15px Rubik}
+.cm b{position:absolute;left:10px;transform:translateY(3px);color:#5b7081}
+.hit{cursor:pointer}.hit:focus{outline:0}.hit:focus-visible .ring{stroke:var(--ink)}
+#bub{position:absolute;top:8px;left:50%;transform:translateX(-50%) scale(.8);opacity:0;background:#fff;border-radius:18px;padding:10px 18px;font-weight:500;width:max-content;max-width:min(86vw,360px);text-align:center;transition:.18s;pointer-events:none;z-index:2;box-shadow:0 4px 0 #14202b22}
+#bub.on{opacity:1;transform:translateX(-50%)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.pen{position:relative;height:150px;max-width:620px;margin:18px auto 0;display:grid;place-items:start center;padding-top:8px}
+#regret{background:var(--red);color:#fff;font:700 2.6rem/1 Karantina,Rubik;padding:16px 38px 18px;border-radius:16px;box-shadow:0 7px 0 #7c0716;transition:transform .16s cubic-bezier(.2,1.6,.5,1)}
+#regret:active{box-shadow:0 2px 0 #7c0716}
+#count{position:absolute;bottom:2px;margin:0;text-align:center;font-weight:500}
+.tape{background:var(--tape);font:700 1.9rem/1 Karantina,Rubik;white-space:nowrap;overflow:hidden;padding:12px 0 13px;transform:rotate(-2.2deg) scale(1.04);border-block:4px solid var(--ink);margin-top:34px;display:flex;gap:44px;justify-content:center}
+.ex{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.ex button{background:#fff;border-radius:12px;padding:13px 14px;text-align:right;font-weight:500;line-height:1.3;min-height:64px}
+.ex button[aria-pressed=true]{background:var(--ink);color:#fff}
+.verdict{position:relative;background:#fff;border-radius:12px;margin-top:14px;padding:20px 20px 24px;min-height:176px;overflow:hidden}
+.verdict p{margin:0}.verdict .q{color:#4d6070}.verdict .a{font-size:1.25rem;font-weight:500;line-height:1.4;margin-top:4px;max-width:30ch}
+.stamp{position:absolute;left:16px;bottom:14px;font:700 2.6rem/1 Karantina,Rubik;color:var(--red);border:5px solid;border-radius:10px;padding:5px 16px 8px;transform:rotate(-9deg)}
+.hitS{animation:st .28s cubic-bezier(.3,0,.6,1)}@keyframes st{from{transform:rotate(-20deg) scale(3);opacity:0}}
+.law{background:#fff;padding:26px 22px 24px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.law ol{margin:0;padding-inline-start:1.5em}.law li{margin-bottom:12px;padding-inline-start:4px}.law li::marker{font-weight:700;color:var(--red)}
+.law dl{margin:18px 0 14px;border-top:3px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.law dt{font-weight:700}.law dd{margin:0}
+.keys{display:grid;gap:10px}
+.keys button{display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:14px;padding:8px 10px;text-align:right;font-weight:500}
+.keys b{font:700 2.3rem/1 Karantina,Rubik;background:var(--tape);color:var(--ink);border-radius:9px;width:54px;height:54px;display:grid;place-items:center;flex:none;padding-bottom:3px}
+#line{min-height:5.2em;font-size:1.2rem;font-weight:500;margin:16px 0 0}
+footer{max-width:620px;margin:auto;padding:26px 20px 60px;display:flex;flex-wrap:wrap;gap:12px}
+footer button{background:#fff;border-radius:12px;padding:13px 20px;font-weight:700}footer #share{background:var(--tape)}
+#big{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9}#big.on{display:grid}
+#big span{font:700 clamp(6rem,30vw,13rem)/.9 Karantina,Rubik;color:var(--red);border:14px solid;border-radius:26px;padding:8px 34px 26px;transform:rotate(-12deg);background:#ffffffe8}
+.lid{animation:bl 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes bl{0%,95%,100%{transform:none}97%{transform:scaleY(.1)}}
+.drop{animation:dr 3s infinite}@keyframes dr{0%,40%{transform:none;opacity:1}90%,100%{transform:translateY(26px);opacity:0}}
+@media(max-width:360px){.ex{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+<h1>לא לוקחים אותה בחזרה.</h1>
+<div class="wall"><div class="cm" aria-hidden="true"><b style="top:14.285%">190</b><b style="top:28.57%">180</b><b style="top:42.855%">170</b><b style="top:57.14%">160</b><b style="top:71.425%">150</b><b style="top:85.71%">140</b></div>
+<svg id="man" viewBox="0 0 400 470" role="group" aria-label="החתן באזיקים, מחזיק שלט מעצר">
+<g id="face" class="hit" role="button" tabindex="0" aria-label="לשמוע מה יש לחתן להגיד">
+ <path fill="#263873" d="M88 470V262q0-44 48-56l40-12h48l40 12q48 12 48 56v208z"/>
+ <path fill="#fff" d="M168 194l32 62 32-62z"/><path fill="#1b2957" d="M168 192l-22 12 30 60 24-8zM232 192l22 12-30 60-24-8z"/>
+ <path fill="#d79a74" d="M178 158h44v36q-22 20-44 0z"/>
+ <path fill="#ff5568" d="M200 210l-22-12v26zM200 210l22-12v26z"/><circle cx="200" cy="211" r="6" fill="#d63a50"/>
+ <circle cx="146" cy="122" r="12" fill="#e8b08a"/><circle cx="254" cy="122" r="12" fill="#e8b08a"/>
+ <path fill="#e8b08a" d="M148 92q0-46 52-46t52 46v34q0 50-52 50t-52-50z"/>
+ <path fill="#2b1c17" d="M144 112q-6-74 56-74t56 74q-8-4-10-24-22 4-52-10-24 14-40 10-2 20-10 24z"/>
+ <path fill="#fff" d="M166 46q34-26 68 0-34 10-68 0z"/>
+ <path fill="none" stroke="#2b1c17" stroke-width="6" stroke-linecap="round" d="M166 108l20-8M234 108l-20-8"/>
+ <g class="lid"><circle cx="178" cy="122" r="10" fill="#fff"/><circle cx="222" cy="122" r="10" fill="#fff"/><circle id="e1" cx="182" cy="123" r="5"/><circle id="e2" cx="226" cy="123" r="5"/></g>
+ <path fill="#fff" stroke="#2b1c17" stroke-width="3" stroke-linejoin="round" d="M178 146q22 7 44 0-2 14-22 14t-22-14z"/><path stroke="#2b1c17" stroke-width="2" d="M192 149v10M208 149v10"/>
+ <path class="drop" fill="#4db5e6" d="M243 76q9 13 0 19-10-6 0-19z"/>
+</g>
+<path fill="none" stroke="#14202b" stroke-width="4" d="M168 196L120 322M232 196l48 126"/>
+<g id="board" class="hit" role="button" tabindex="0" aria-label="להחליף יחידת זמן">
+ <rect class="ring" x="72" y="312" width="256" height="150" rx="10" fill="#14202b" stroke="#fff" stroke-width="5"/>
+ <g fill="#fff" text-anchor="middle" direction="rtl"><text id="n" x="200" y="402" font-family="Karantina,Rubik" font-weight="700" font-size="92">163</text>
+ <text id="u" x="200" y="426" font-family="Rubik" font-weight="700" font-size="17">ימים עד מאסר עולם</text><text x="200" y="449" font-family="Rubik" font-size="14.5" fill="#ffd400">האשמה: גנב את הלב של אחותנו</text></g>
+</g>
+<g id="cuffs" class="hit" role="button" tabindex="0" aria-label="למשוך באזיקים">
+ <rect x="62" y="232" width="276" height="78" fill="transparent"/>
+ <path fill="none" stroke="#2f4488" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" d="M108 236L74 288l64-14M292 236l34 52-64-14"/>
+ <path fill="none" stroke="#fff" stroke-width="40" d="M146 272l8-2M254 272l-8-2"/>
+ <g fill="#e8b08a"><rect x="156" y="242" width="38" height="44" rx="17"/><rect x="206" y="242" width="38" height="44" rx="17"/></g>
+ <path fill="none" stroke="#bd825c" stroke-width="3" stroke-linecap="round" d="M178 254h13M178 264h14M178 274h13M222 254h-13M222 264h-14M222 274h-13"/>
+ <path fill="none" stroke="#5f7180" stroke-width="13" d="M157 243l5 48M243 243l-5 48"/><path fill="none" stroke="#c6d2db" stroke-width="7" d="M157 243l5 48M243 243l-5 48"/>
+ <g fill="none" stroke="#5f7180" stroke-width="5"><ellipse cx="173" cy="296" rx="10" ry="6" transform="rotate(24 173 296)"/><ellipse cx="190" cy="302" rx="10" ry="6" transform="rotate(8 190 302)"/><ellipse cx="209" cy="302" rx="10" ry="6" transform="rotate(-8 209 302)"/><ellipse cx="227" cy="296" rx="10" ry="6" transform="rotate(-24 227 296)"/></g>
+</g></svg><div id="bub" role="status"></div></div>
+<div class="pen"><button id="regret">אני מתחרט</button><p id="count"></p></div>
+</header>
+<div class="tape" aria-hidden="true"><span>אין מעבר למתחרטים</span><span>אין מעבר למתחרטים</span><span>אין מעבר למתחרטים</span><span>אין מעבר למתחרטים</span><span>אין מעבר למתחרטים</span><span>אין מעבר למתחרטים</span><span>אין מעבר למתחרטים</span></div>
+<main>
+<section><h2>יש לך תירוץ? נסה אותנו</h2><div class="ex" id="ex"></div>
+<div class="verdict" aria-live="polite"><p class="q" id="q">ועדת הערר של משפחת הכלה</p><p class="a" id="a">בחר תירוץ. נשקול אותו ברצינות, ואז נגיד לא.</p><span class="stamp" id="st" hidden>נדחה</span></div></section>
+<section><h2>מדיניות החזרות</h2><div class="law"><ol>
+<li>לא לוקחים אותה בחזרה. לא היום, לא מחר, ולא עם הקבלה.</li>
+<li>אין זיכוי, אין החלפה, ואין "רק רגע, אני חושב".</li>
+<li>תקופת הניסיון הסתיימה ברגע שהצעת.</li>
+<li>האחריות היא לכל החיים. שלך.</li>
+<li>הכלה תמיד צודקת.</li>
+<li>אם יש מחלוקת, ראה סעיף 5.</li>
+<li>המשפחה מגיעה יחד עם הכלה. גם אותנו אי אפשר להחזיר.</li>
+<li>האזיקים יוסרו לצורך שבירת הכוס ולריקודים בלבד.</li></ol>
+<dl><dt>המקבל</dt><dd>טל</dd><dt>הכלה</dt><dd>טל</dd><dt>הערה</dt><dd>כתבנו פעמיים טל. אל תנסה להגיד שהתבלבלנו.</dd><dt>עד ראייה</dt><dd>האחיין, שסופר לך את הדקות</dd></dl></div></section>
+<section><h2>מוקד השירות של משפחת הכלה</h2><div class="keys" id="keys"></div><p id="line" aria-live="polite">כל נציגינו עסוקים בלצחוק. בחר אפשרות.</p></section>
+</main>
+<footer><button id="share">לשלוח לחתן</button><button id="mute"></button></footer>
+<div id="big" aria-hidden="true"><span>נדחה</span></div>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const V={"e0":[0.3,2.738],"e1":[3.338,3.368],"e2":[7.007,3.318],"e3":[10.625,3.358],"e4":[14.284,2.058],"e5":[16.642,3.248],"e6":[20.191,3.078],"e7":[23.569,2.828],"m0":[26.697,5.598],"m1":[32.596,3.628],"m2":[36.524,4.308],"m3":[41.133,3.328],"m4":[44.761,4.108],"m5":[49.17,3.868],"d3":[53.338,1.378],"d0":[55.017,0.758],"d1":[56.075,1.228],"d2":[57.603,1.238],"d4":[59.142,1.318],"c0":[60.76,1.538],"c1":[62.599,2.378],"c2":[65.277,2.488],"g0":[68.066,3.288],"g1":[71.654,3.708],"g2":[75.662,2.048],"g3":[78.011,3.008]};
+/* שעת החתונה היא ניחוש: 19:00 */
+const WED=new Date('2027-06-07T19:00:00+03:00'),D0=Date.UTC(2027,5,7)/864e5;
+let S={no:0,mute:false};try{Object.assign(S,JSON.parse(localStorage.getItem('hatan')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('hatan',JSON.stringify(S))}catch(e){}};
+/* הספירה בשלט */
+const U=[['day','ימים','יום'],['hour','שעות','שעה'],['min','דקות','דקה'],['sec','שניות','שנייה']];let ui=0;
+function tick(){const now=new Date,ms=Math.abs(WED-now),over=now>=WED,d=Math.abs(D0-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5),[k,many,one]=U[ui];
+ const v=k==='day'?d:Math.floor(ms/{hour:36e5,min:6e4,sec:1e3}[k]),zero=k==='day'&&!d,t=zero?(over?'נתפס!':'היום!'):v.toLocaleString('en-US');
+ $('n').textContent=t;$('n').setAttribute('font-size',t.length>9?56:t.length>6?72:92);
+ $('u').textContent=zero?(over?'התחיל לרצות מאסר עולם':'מתחיל מאסר עולם'):(v===1?one:many)+(over?' מתוך מאסר עולם':' עד מאסר עולם')}
+tick();setInterval(tick,1000);
+/* קול וצלילים */
+let ac,buf,cur,no=0;const ctx=()=>{ac??=new AudioContext;ac.resume();try{navigator.audioSession.type='playback'}catch(e){}return ac};
+function tone(f,t,l,type,to){if(S.mute)return;try{const c=ctx(),o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+l);g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(g).connect(c.destination);o.start(s);o.stop(s+l)}catch(e){}}
+const clink=()=>[0,.07,.16].forEach((t,i)=>tone(2600+i*500,t,.09,'square',1900)),thud=()=>tone(150,0,.22,'sine',45),beep=n=>{tone(697+n*50,0,.14,'sine',697+n*50+1);tone(1209+n*60,0,.14,'sine',1210+n*60)};
+async function talk(id,wait=.2){const me=++no;try{cur?.stop()}catch(e){}if(S.mute||!V[id])return;try{const c=ctx();buf??=fetch('voice.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>c.decodeAudioData(b));const b=await buf;if(me!==no)return;cur=c.createBufferSource();cur.buffer=b;cur.connect(c.destination);cur.start(c.currentTime+wait,V[id][0],V[id][1])}catch(e){buf=undefined}}
+/* החתן */
+let hide;function bub(t){$('bub').textContent=t;$('bub').classList.add('on');clearTimeout(hide);hide=setTimeout(()=>$('bub').classList.remove('on'),4200)}
+const jolt=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
+const turn=(list,f)=>{let i=0;return()=>f(...list[i++%list.length])};
+const tap=(id,f)=>{$(id).onclick=f;$(id).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
+tap('face',turn([['מה, חייבים אזיקים? הייתי בא גם לבד!','g0'],['אני חף מפשע! טוב, קצת מאוהב.','g1'],['תגידו לה שאני כבר לובש את החליפה.','g2'],['מאסר עולם? איתה? איפה חותמים?','g3']],(t,v)=>{bub(t);talk(v)}));
+tap('cuffs',turn([['קליק. עדיין נעול.','c0'],['האזיקים במידה אחת: לתמיד.','c1'],['אל תמשוך. הם מתהדקים כשמתחרטים.','c2']],(t,v)=>{bub(t);clink();jolt($('cuffs'),'shake');talk(v,.4)}));
+tap('board',()=>{ui=(ui+1)%U.length;tick();tone(500,0,.08,'triangle',700)});
+addEventListener('pointermove',e=>{const r=$('man').getBoundingClientRect(),x=Math.max(-4,Math.min(4,(e.clientX-r.left-r.width/2)/50)),y=Math.max(-3,Math.min(4,(e.clientY-r.top-r.height*.26)/70));$('e1').setAttribute('cx',178+x);$('e2').setAttribute('cx',222+x);$('e1').setAttribute('cy',122+y);$('e2').setAttribute('cy',122+y)},{passive:true});
+/* כפתור שבורח שלוש פעמים, ואז חותמת */
+const counts=()=>{$('count').textContent=S.no?(S.no===1?'בקשה אחת הוגשה. בקשה אחת נדחתה.':S.no+' בקשות הוגשו. '+S.no+' נדחו.'):'הכפתור עובד. בערך.'};counts();
+let dodge=0,skip=0;const runs=[['כמעט!','d0'],['לאט לאט, חתן.','d1'],['הכפתור מהיר ממך.','d2']];
+function flee(e){if(calm||dodge>=3||e.timeStamp-skip<250)return;skip=e.timeStamp;const b=$('regret'),room=Math.max(40,(Math.min(innerWidth,620)-b.offsetWidth)/2-14),[t,v]=runs[dodge];
+ b.style.transform=`translate(${[1,-1,.7][dodge]*room}px,${[34,4,42][dodge]}px)`;dodge++;bub(t);tone(400,0,.14,'triangle',1100);talk(v,.12)}
+$('regret').addEventListener('pointerdown',e=>{if(!calm&&dodge<3){e.preventDefault();flee(e)}});
+$('regret').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee(e)});
+$('regret').onclick=e=>{if(e.detail&&e.timeStamp-skip<450)return;dodge=0;$('regret').style.transform='';S.no++;save();counts();thud();$('big').classList.add('on');jolt($('big').firstChild,'hitS');setTimeout(()=>$('big').classList.remove('on'),1500);const back=S.no%2===0;bub(back?'לא לוקחים אותה בחזרה.':'הבקשה נדחתה.');talk(back?'d4':'d3',.35)};
+/* תירוצים */
+[['קר לי ברגליים','נרשם. בחופה יחכו לך גרביים.'],['קבעתי משהו באותו יום','גם אנחנו קבענו משהו. איתך. ב-7 ביוני.'],['אני צריך עוד זמן לחשוב','יש לך מספיק זמן. תחשוב איזו חליפה אתה לובש.'],['אפשר להחליף?','החלפות רק באותו דגם, ויש רק אחת כזאת.'],['איבדתי את הקבלה','לא הייתה קבלה. זה היה בכוונה.'],['זה טל אחר, לא אני','בדקנו. יש פה שני טלים, ושניהם מתחתנים.'],['הכלב אכל את הטבעת','אין בעיה. יש לנו טבעת רזרבית. ועוד אחת.'],['אני עובר לניו זילנד','מעולה. גם היא רוצה ירח דבש בניו זילנד.']].forEach(([q,a],i)=>{const b=document.createElement('button');b.textContent=q;b.setAttribute('aria-pressed',false);
+ b.onclick=()=>{for(const x of $('ex').children)x.setAttribute('aria-pressed',x===b);$('q').textContent='התירוץ: '+q;$('a').textContent=a;$('st').hidden=false;jolt($('st'),'hitS');thud();talk('e'+i,.4)};$('ex').append(b)});
+/* מוקד */
+let hi=0;[['להחזרת הכלה','הלחצן הזה לא מחובר לכלום. אבל לחצת עליו יפה.'],['לביטול החתונה','זמן ההמתנה המשוער לנציג הוא חמישים שנה. תודה על הסבלנות.'],['לשיחה עם המנהלת','המנהלת היא הכלה. מעבירה אותך אליה. בהצלחה.'],['איבדתי את המפתח לאזיקים','המפתח אצל המשפחה. אנחנו רבים, ואף אחד לא מדבר.'],['בעצם, אני ממש מאוהב','מצוין. זה היה המבחן, ועברת. האזיקים נשארים.']].forEach(([q,a],i)=>{const b=document.createElement('button'),k=document.createElement('b');k.textContent=i+1;b.append(k,q);
+ b.onclick=()=>{$('line').textContent=a;beep(i+1);talk('m'+(i+1),.4)};$('keys').append(b)});
+const h=document.createElement('button'),hk=document.createElement('b');hk.textContent='☎';h.append(hk,'להתקשר למוקד');h.onclick=()=>{$('line').textContent='שלום, הגעת למוקד השירות של משפחת הכלה. השיחה מוקלטת, ותושמע בחתונה.';beep(0);talk('m0',.4)};$('keys').prepend(h);
+/* שיתוף והשתקה */
+$('share').onclick=async()=>{const d={title:'החתן במעצר',text:'הודעה רשמית ממשפחת הכלה: אין החזרות 😂',url:location.href.split(/[?#]/)[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+' '+d.url);$('share').textContent='הקישור הועתק'}}catch(e){}};
+const mute=()=>$('mute').textContent=S.mute?'להפעיל קול':'להשתיק';mute();$('mute').onclick=()=>{S.mute=!S.mute;save();mute();if(S.mute){no++;try{cur?.stop()}catch(e){}}};
+}</script></body></html>
