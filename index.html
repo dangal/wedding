@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>כמה עוד לחתונה</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="החתונה">
+<meta property="og:title" content="כמה עוד לחתונה?">
+<meta property="og:description" content="ספירה לאחור לחתונה של טל וטל">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--coral:#ff5568;--sun:#ffd23f;--plum:#3a0f33;--big:Karantina,"Arial Narrow",Impact,sans-serif;
+--s1:#38b7e8;--s2:#c8eff3;--ink:#0b2947;--far:#93d3b8;--mid:#52b68a;--near:#1d7d63;--orb:#ffd23f}
+[data-sky=dawn]{--s1:#ffb0a6;--s2:#ffedb8;--ink:#4a1a3a;--far:#a9d6b4;--mid:#6db890;--near:#2c7a66;--orb:#fff3b0}
+[data-sky=dusk]{--s1:#ff9468;--s2:#ffd998;--ink:#451030;--far:#d0708a;--mid:#9c4672;--near:#5e2a5a;--orb:#fff0a8}
+[data-sky=night]{--s1:#121d4d;--s2:#4259a8;--ink:#fff4d2;--far:#3a5794;--mid:#294179;--near:#182a5a;--orb:#fff4d2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--near);color:var(--plum);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0}
+:focus-visible{outline:4px solid var(--plum);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+h2{font:700 clamp(44px,9vw,64px)/.95 var(--big);text-wrap:balance}
+[hidden]{display:none!important}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(var(--s1),var(--s2) 75%);color:var(--ink);position:relative;overflow:hidden;padding-top:18px}
+.hero h1{font:700 clamp(32px,7vw,44px)/1 var(--big)}
+.count{width:100%;container-type:inline-size;padding-inline:12px}
+#num{display:block;font:700 min(calc(225cqw/var(--n,7)),24svh,270px)/.86 var(--big);direction:ltr;font-variant-numeric:tabular-nums;margin-top:10px;white-space:nowrap}
+#num.word{direction:rtl}
+#unit{font:700 clamp(34px,8vw,52px)/1 var(--big)}
+#exact{font-size:16px;font-weight:500;padding:6px 16px 0;font-variant-numeric:tabular-nums;max-width:34em;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 16px 0;max-width:560px;position:relative;z-index:2}
+.chips button{min-height:44px;padding:0 17px;border-radius:22px;background:#ffffffd9;color:#0b2947;font-weight:500}
+.chips [aria-pressed=true]{background:var(--sun);color:var(--plum);font-weight:700}
+.scene{flex:1 1 320px;min-height:320px;width:100%;position:relative;margin-top:6px}
+.scene svg{position:absolute;inset:0;width:100%;height:calc(100% - 62px);overflow:visible}
+.tap{cursor:pointer}.tap:focus-visible{outline:4px solid var(--sun)}
+.hop{animation:hop .5s ease-out 2}@keyframes hop{50%{transform:translateY(-22px)}}
+.lights{fill:#fff7d0}[data-sky=night] .lights,[data-sky=dusk] .lights{fill:#ffd23f}
+.stars{opacity:0;fill:#fff4d2}[data-sky=night] .stars{opacity:1}.cloud{fill:#fff;opacity:.8}[data-sky=night] .cloud{opacity:.13}
+.ask{position:absolute;bottom:16px;inset-inline:16px;display:grid;justify-items:center;gap:8px;z-index:3}
+#ask{background:var(--coral);color:#2e0419;font:700 clamp(38px,9vw,50px)/1 var(--big);padding:14px 36px 12px;border-radius:40px;box-shadow:0 7px 0 #a81f3d}
+#ask:active{transform:translateY(6px);box-shadow:0 1px 0 #a81f3d}
+#asked{color:#fff;font-size:15px;font-weight:500}
+#say{position:fixed;z-index:20;inset-inline:16px;top:16px;margin:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:#fff;color:var(--plum);border-radius:24px 24px 24px 4px;padding:16px 22px;font-size:20px;font-weight:500;line-height:1.35;text-align:center;box-shadow:0 10px 0 #3a0f3333;transition:transform .25s,opacity .25s,visibility .25s}
+#say:not(.on){transform:translateY(-140%);opacity:0;visibility:hidden}
+
+.band{padding:clamp(44px,8vw,84px) max(16px,calc(50vw - 540px))}
+.sun{background:var(--sun)}
+.kid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:32px}
+.kid li{display:grid;grid-template-columns:62px 1fr;gap:0 12px;align-items:center}
+.kid svg{width:62px;height:62px;grid-row:span 2}
+.kid b{font:700 clamp(40px,10vw,62px)/.9 var(--big);font-variant-numeric:tabular-nums;align-self:end}.kid span{line-height:1.25;align-self:start}
+.game{background:var(--coral);color:#2e0419;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:center}
+.game p{margin-top:12px;max-width:32em}.game svg{width:min(100%,300px);justify-self:center}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.row button{min-height:52px;padding:0 24px;border-radius:26px;background:#2e0419;color:#fff;font-weight:700}
+#res{font:700 34px/1.1 var(--big);min-height:2.2em}
+.eyes-shut,.run .eyes-open{display:none}.run .eyes-shut{display:block}
+.sky{background:#d3f0f6;color:#0b2947}.sky>p{margin-top:10px;max-width:36em}
+.month{margin-top:26px}.month h3{font:700 30px/1 var(--big);margin:0 0 8px}
+.bal{display:flex;flex-wrap:wrap;gap:6px 4px}
+.bal button{width:44px;height:58px;padding:0 0 12px;background:none;position:relative;font-weight:700;font-size:15px;color:#2b0b26;isolation:isolate}
+.bal button::before{content:"";position:absolute;z-index:-1;inset:0 2px 11px;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 26%,#ffffffc0 0 9%,#fff0 11%),var(--c)}
+.bal button::after{content:"";position:absolute;z-index:-1;bottom:0;left:50%;height:12px;border-left:2px solid #0b294766}
+.bal .today{animation:bob 1.1s ease-in-out infinite alternate;outline:3px solid #0b2947;border-radius:22px}@keyframes bob{to{transform:translateY(-6px)}}
+.bal .pop{color:#0b2947;padding:0 0 12px}.bal .pop::before{background:var(--c);clip-path:polygon(50% 0,60% 33%,95% 15%,72% 48%,100% 68%,64% 67%,55% 100%,42% 68%,5% 85%,28% 52%,0 28%,38% 34%);opacity:.55}.bal .pop::after{display:none}
+.white{background:#fff}
+.miles{margin-top:24px}
+.miles li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-bottom:2px solid #3a0f331f}
+.miles b{font:700 clamp(28px,7vw,40px)/1 var(--big)}.miles .next{background:var(--sun);padding:18px 16px;margin-inline:-8px;border:0;border-radius:14px}.miles .done b{text-decoration:line-through}.miles .done{opacity:.7}
+footer{background:var(--near);color:#fff}
+.set{display:flex;flex-wrap:wrap;gap:18px 24px;margin-top:20px;align-items:end}
+.set label{display:grid;gap:5px;font-weight:500}.set input{min-height:48px;border:0;border-radius:12px;padding:0 14px;background:#fff;color:var(--plum);width:210px;max-width:100%}
+.set button{min-height:48px;border-radius:12px;padding:0 20px;background:var(--sun);color:var(--plum);font-weight:700}
+footer p{margin-top:18px;max-width:40em}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media(max-width:760px){.kid{grid-template-columns:1fr 1fr;gap:30px 12px}.kid li{grid-template-columns:1fr}.kid svg{grid-row:auto;width:52px;height:52px;margin-bottom:6px}.game{grid-template-columns:1fr}.game svg{width:210px;grid-row:1}.chips button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<section class="hero">
+ <h1 id="title">החתונה של טל וטל</h1>
+ <div class="count"><strong id="num">0</strong></div>
+ <div id="unit">דקות</div>
+ <p id="exact"></p>
+ <div class="chips" id="chips" role="group" aria-label="לספור לפי"></div>
+ <div class="scene"><svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" role="group" aria-label="ילד הולך בשביל אל טל וטל שעומדים מתחת לחופה">
+  <g class="stars"><circle cx="600" cy="40" r="3"/><circle cx="660" cy="-30" r="2"/><circle cx="980" cy="70" r="3"/><circle cx="1020" cy="-10" r="2"/><circle cx="400" cy="60" r="3"/><circle cx="260" cy="10" r="2"/><circle cx="1240" cy="40" r="3"/><circle cx="1400" cy="90" r="2"/><circle cx="120" cy="90" r="3"/><circle cx="640" cy="130" r="2"/></g>
+  <circle id="orb" r="38" fill="var(--orb)"/>
+  <g class="cloud"><path d="M240 130q4-38 44-34 18-40 60-22 34-12 44 24 36 0 34 32z"/><path d="M1180 96q4-32 38-28 18-32 52-16 30-8 38 20 30 0 28 24z"/><path d="M930 150q2-20 24-18 12-20 34-10 20-4 24 12 18 0 18 16z"/></g>
+  <path fill="var(--far)" d="M0 300Q220 170 470 270T900 250T1330 260T1600 220V520H0z"/>
+  <path fill="var(--mid)" d="M0 390Q330 330 560 300Q700 226 800 226T1040 300Q1300 350 1600 300V520H0z"/>
+  <path fill="var(--near)" d="M0 470Q300 380 620 440T1140 420T1600 440V700H0z"/>
+  <path d="M1000 700V540C1010 440 700 440 690 385S900 340 880 300 800 270 800 238" fill="none" stroke="#ffe9b5" stroke-width="30" stroke-linecap="round"/>
+  <path id="way" d="M938 458C880 432 697 425 690 385S900 340 880 300 800 270 800 242" fill="none"/>
+  <g><ellipse cx="800" cy="238" rx="118" ry="13" fill="#0002"/>
+   <path d="M704 236V84M896 236V84" stroke="#8a5535" stroke-width="8" stroke-linecap="round"/><path d="M724 226V84M876 226V84" stroke="#6b3e27" stroke-width="5"/>
+   <path d="M690 82Q800 30 910 82L904 108Q890 122 876 107 860 124 844 107 828 124 812 107 800 124 786 107 770 124 756 107 740 124 724 107 708 122 696 108z" fill="#fff"/><path d="M800 56Q870 58 910 82L904 108Q890 122 876 107 860 124 844 107 828 124 812 107z" fill="#e4e4f3"/>
+   <g class="lights"><circle cx="716" cy="132" r="5"/><circle cx="742" cy="143" r="5"/><circle cx="770" cy="149" r="5"/><circle cx="800" cy="151" r="5"/><circle cx="830" cy="149" r="5"/><circle cx="858" cy="143" r="5"/><circle cx="884" cy="132" r="5"/></g>
+   <g fill="#ff5568"><circle cx="698" cy="84" r="12"/><circle cx="902" cy="84" r="12"/></g><g fill="#ffd23f"><circle cx="712" cy="76" r="9"/><circle cx="888" cy="76" r="9"/><circle cx="696" cy="100" r="8"/><circle cx="904" cy="100" r="8"/></g>
+  </g>
+  <g id="bride" class="tap" tabindex="0" role="button" aria-label="הכלה טל"><path d="M776 160Q748 180 738 234H770z" fill="#fff" opacity=".65"/><path d="M768 186H786L806 236H744z" fill="#fff"/><path d="M779 186H786L806 236H784z" fill="#dfe0f0"/><path d="M762 168Q760 150 777 150T792 168L794 186H760z" fill="#6b3820"/><circle cx="777" cy="168" r="12.5" fill="#f3c09a"/><path d="M764 166Q766 153 777 154 790 153 790 166 780 162 777 158 774 163 764 166z" fill="#6b3820"/><circle cx="773" cy="169" r="1.6"/><circle cx="782" cy="169" r="1.6"/><path d="M773 174q4 4 9 0" stroke="#8b2a3a" stroke-width="1.6" fill="none"/><g fill="#ff5568"><circle cx="785" cy="203" r="5"/><circle cx="792" cy="201" r="4"/></g></g>
+  <g id="groom" class="tap" tabindex="0" role="button" aria-label="החתן טל"><path d="M812 206H838V236H827V214H823V236H812z" fill="#1c2b5c"/><path d="M808 184Q825 176 842 184L840 212H810z" fill="#27397a"/><path d="M819 181H831L825 198z" fill="#fff"/><path d="M819 183l6 3 6-3v7l-6-3-6 3z" fill="#ff5568"/><circle cx="825" cy="166" r="12.5" fill="#e9b088"/><path d="M812 164Q812 151 825 151T838 164Q830 158 812 164z" fill="#2c1a14"/><path d="M815 154Q825 146 835 154z" fill="#fff"/><circle cx="820" cy="168" r="1.6"/><circle cx="829" cy="168" r="1.6"/><path d="M820 173q5 4 9 0" stroke="#7a2a2a" stroke-width="1.6" fill="none"/></g>
+  <g id="boy"><g id="kid" class="tap" tabindex="0" role="button" aria-label="הילד בדרך לחתונה"><ellipse cy="2" rx="22" ry="5" fill="#0003"/><path d="M-8-24V0M8-24V0" stroke="#27397a" stroke-width="10" stroke-linecap="round"/><path d="M-16-54Q0-62 16-54L14-20H-14z" fill="#fff"/><path d="M-16-54Q-8-58-5-58V-20H-14zM16-54Q8-58 5-58V-20H14z" fill="#ff8a1f"/><path d="M15-50L29-64" stroke="#f3c09a" stroke-width="8" stroke-linecap="round"/><path d="M29-64Q38-88 32-112" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="32" cy="-130" rx="16" ry="20" fill="#ff5568"/><ellipse cx="27" cy="-137" rx="4" ry="6" fill="#fff9"/><circle cy="-72" r="19" fill="#f3c09a"/><path d="M-20-72Q-22-95 0-94 22-94 20-72 12-84-2-83-14-84-20-72z" fill="#5a2f1c"/><circle cx="-7" cy="-71" r="2.4"/><circle cx="7" cy="-71" r="2.4"/><path d="M-7-64Q0-56 8-64z" fill="#8b2a3a"/></g></g>
+ </svg>
+ <div class="ask"><button id="ask">עוד כמה זה?!</button><span id="asked"></span></div></div>
+</section>
+
+<section class="band sun"><h2>ואם סופרים אחרת, נשארו עוד</h2><ul class="kid" id="kidlist"></ul></section>
+
+<section class="band game" id="game"><div><h2>כמה זה בכלל דקה?</h2><p>לוחצים על התחלה, עוצמים עיניים וסופרים בלב. כשנראה לך שהזמן עבר, לוחצים עצור.</p>
+ <div class="row" id="starts"><button data-s="60">מתחילים דקה</button><button data-s="10">חימום של 10 שניות</button></div>
+ <div class="row" id="stops" hidden><button id="stop">עצור!</button></div><p id="res" aria-live="polite"></p></div>
+ <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="158" r="126" fill="#a81f3d"/><circle cx="150" cy="150" r="126" fill="#ffd23f"/><circle cx="150" cy="150" r="104" fill="#fff"/><g stroke="#3a0f33" stroke-width="8" stroke-linecap="round"><path d="M150 58v12M150 230v12M58 150h12M230 150h12"/></g><g class="eyes-open" fill="#3a0f33"><circle cx="115" cy="138" r="13"/><circle cx="185" cy="138" r="13"/><circle cx="119" cy="133" r="4" fill="#fff"/><circle cx="189" cy="133" r="4" fill="#fff"/></g><g class="eyes-shut" stroke="#3a0f33" stroke-width="8" fill="none" stroke-linecap="round"><path d="M98 136q17 16 34 0M168 136q17 16 34 0"/></g><path d="M112 176q38 42 76 0z" fill="#ff5568"/></svg></section>
+
+<section class="band sky"><h2>כל יום מפוצצים בלון</h2><p>על כל בלון כתוב כמה ימים נשארו. בכל יום נפתח בלון אחד, ובפנים מחכה משימה או הפתעה. כשייגמרו הבלונים, מתחתנים.</p><div id="wall"></div></section>
+
+<section class="band white"><h2>רגעים עגולים בדרך</h2><ul class="miles" id="miles"></ul></section>
+
+<footer class="band"><h2>להורים</h2><div class="set"><label for="name">איך קוראים לילד?<input id="name" autocomplete="off" maxlength="20"></label><label for="time">מתי מתחילה החתונה?<input id="time" type="time" value="19:00"></label><button id="mute" aria-pressed="false">להשתיק קול וצלילים</button></div><p>החתונה ביום שני, 7 ביוני 2027. השעה 19:00 היא השערה, וכדאי לתקן אותה לפי ההזמנה. השם, השעה והבלונים נשמרים רק במכשיר הזה.</p></footer>
+
+<div id="say" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
+<script>{
+const $=i=>document.getElementById(i),root=document.documentElement,DAY=864e5;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={unit:'min',name:'',time:'19:00',mute:false,pop:[],asks:0,askDay:0,last:0,best:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem('talvetal')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('talvetal',JSON.stringify(S))}catch(e){}};
+const fmt=n=>Math.floor(n).toLocaleString('en-US');
+const dn=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY;
+const WED=Date.UTC(2027,5,7)/DAY,START=Date.UTC(2026,11,26)/DAY;
+const target=()=>new Date('2027-06-07T'+(/^\d\d:\d\d$/.test(S.time)?S.time:'19:00')+':00+03:00');
+const left=()=>target()-Date.now(),days=()=>Math.max(0,WED-dn(new Date()));
+const U={month:['חודשים','חודש','חודש אחד'],week:['שבועות','שבוע','שבוע אחד'],day:['ימים','יום','יום אחד'],hour:['שעות','שעה','שעה אחת'],min:['דקות','דקה','דקה אחת'],sec:['שניות','שנייה','שנייה אחת']};
+const say1=(n,u)=>n===1?U[u][2]:fmt(n)+' '+U[u][0];
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^\d/.test(a.at(-1))?' ו-':' ו')+a.at(-1);
+function addM(d,n){const r=new Date(d);r.setDate(1);r.setMonth(r.getMonth()+n);r.setDate(Math.min(d.getDate(),new Date(r.getFullYear(),r.getMonth()+1,0).getDate()));return r}
+function months(a,b){let m=0;while(addM(a,m+1)<=b)m++;return[m,b-addM(a,m)]}
+function value(u){const ms=Math.max(0,left()),d=days();
+ if(u==='month'){const n=new Date();n.setHours(0,0,0,0);return months(n,new Date(2027,5,7))[0]}
+ return u==='week'?Math.floor(d/7):u==='day'?d:Math.floor(ms/{hour:36e5,min:6e4,sec:1e3}[u])}
+
+/* sound, speech, confetti */
+let ac;function tone(f,t=0,l=.15,type='triangle',to){if(S.mute)return;try{ac??=new AudioContext;ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+l);g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+l)}catch(e){}}
+const popS=()=>tone(700,0,.12,'square',60),tada=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.28));
+/* recorded voice: V maps clip id to [file, start, length]; numbers are spoken from joined clips */
+const V={"f1":[0,0.3,0.76],"f2":[0,1.36,0.76],"f3":[0,2.42,0.77],"f4":[0,3.49,0.53],"f5":[0,4.32,0.8],"f6":[0,5.42,0.7],"f7":[0,6.42,0.68],"f8":[0,7.4,0.65],"f9":[0,8.35,0.65],"f10":[0,9.3,0.58],"f11":[0,10.18,0.72],"f12":[0,11.2,0.74],"f13":[0,12.24,0.79],"f14":[0,13.33,0.79],"f15":[0,14.42,0.84],"f16":[0,15.56,0.75],"f17":[0,16.61,0.78],"f18":[0,17.69,0.87],"f19":[0,18.86,0.76],"f20":[0,19.92,0.66],"f21":[0,20.88,1.01],"f22":[0,22.19,1.05],"f23":[0,23.54,1.08],"f24":[0,24.92,1.03],"f25":[0,26.25,1.09],"f26":[0,27.64,1.03],"f27":[0,28.97,0.96],"f28":[0,30.23,0.95],"f29":[0,31.48,1.03],"f30":[0,32.81,0.77],"f31":[0,33.88,1.09],"f32":[0,35.27,1.09],"f33":[0,36.66,1.16],"f34":[1,0.3,1.07],"f35":[1,1.67,1.22],"f36":[1,3.19,1.16],"f37":[1,4.65,1.07],"f38":[1,6.02,1.08],"f39":[1,7.4,1.13],"f40":[1,8.83,0.73],"f41":[1,9.86,1.11],"f42":[1,11.27,1.15],"f43":[1,12.72,1.21],"f44":[1,14.23,1.07],"f45":[1,15.6,1.21],"f46":[1,17.11,1.12],"f47":[1,18.53,1.07],"f48":[1,19.9,1.09],"f49":[1,21.29,1.1],"f50":[1,22.69,0.84],"f51":[1,23.83,1.17],"f52":[1,25.3,1.17],"f53":[1,26.77,1.28],"f54":[1,28.35,1.13],"f55":[1,29.78,1.28],"f56":[1,31.36,1.21],"f57":[1,32.87,1.12],"f58":[1,34.29,1.16],"f59":[1,35.75,1.22],"f60":[1,37.27,0.77],"f61":[1,38.34,1.12],"f62":[1,39.76,1.12],"f63":[1,41.18,1.21],"f64":[1,42.69,1.05],"f65":[1,44.04,1.19],"f66":[1,45.53,1.13],"f67":[2,0.3,1.1],"f68":[2,1.7,1.17],"f69":[2,3.17,1.05],"f70":[2,4.52,0.74],"f71":[2,5.56,1.09],"f72":[2,6.95,1.07],"f73":[2,8.32,1.12],"f74":[2,9.74,1.05],"f75":[2,11.09,1.16],"f76":[2,12.55,1.14],"f77":[2,13.99,1.06],"f78":[2,15.35,1.04],"f79":[2,16.69,1.08],"f80":[2,18.07,0.75],"f81":[2,19.12,1.05],"f82":[2,20.47,1.06],"f83":[2,21.83,1.13],"f84":[2,23.26,1.0],"f85":[2,24.56,1.18],"f86":[2,26.04,1.09],"f87":[2,27.43,1.0],"f88":[2,28.73,1.03],"f89":[2,30.06,1.11],"f90":[2,31.47,0.69],"f91":[2,32.46,1.04],"f92":[2,33.8,1.06],"f93":[2,35.16,1.13],"f94":[2,36.59,0.98],"f95":[2,37.87,1.1],"f96":[2,39.27,1.07],"f97":[2,40.64,0.97],"f98":[2,41.91,0.98],"f99":[2,43.19,1.05],"vf1":[3,0.3,0.9],"vf2":[3,1.5,0.86],"vf3":[3,2.66,0.91],"vf4":[3,3.87,0.81],"vf5":[3,4.98,0.88],"vf6":[3,6.16,0.85],"vf7":[3,7.31,0.8],"vf8":[3,8.41,0.78],"vf9":[3,9.49,0.83],"vf10":[3,10.62,0.78],"vf11":[3,11.7,1.02],"vf12":[3,13.02,0.96],"vf13":[3,14.28,1.01],"vf14":[3,15.59,1.03],"vf15":[3,16.92,0.92],"vf16":[3,18.14,0.95],"vf17":[3,19.39,0.98],"vf18":[3,20.67,1.04],"vf19":[3,22.01,0.91],"vf20":[3,23.22,0.83],"vf30":[3,24.35,0.88],"vf40":[3,25.53,0.89],"vf50":[3,26.72,0.9],"vf60":[3,27.92,0.87],"vf70":[3,29.09,0.91],"vf80":[3,30.3,0.86],"vf90":[3,31.46,0.82],"m1":[4,0.3,0.66],"m2":[4,1.26,0.74],"m3":[4,2.3,0.64],"m4":[4,3.24,0.6],"m5":[4,4.14,0.68],"m6":[4,5.12,0.61],"m7":[4,6.03,0.62],"m8":[4,6.95,0.72],"m9":[4,7.97,0.54],"m10":[4,8.81,0.56],"m11":[4,9.67,0.82],"m12":[4,10.79,0.87],"m13":[4,11.96,0.97],"m14":[4,13.23,0.94],"m15":[4,14.47,1.03],"m16":[4,15.8,0.93],"m17":[4,17.03,0.95],"m18":[4,18.28,0.97],"m19":[4,19.55,0.89],"m20":[4,20.74,0.67],"m21":[4,21.71,0.97],"m22":[4,22.98,1.02],"m23":[4,24.3,0.99],"m24":[4,25.59,1.03],"m25":[4,26.92,1.02],"m26":[4,28.24,0.99],"m27":[4,29.53,1.0],"m28":[4,30.83,0.97],"m29":[4,32.1,1.02],"m30":[4,33.42,0.77],"m31":[4,34.49,1.06],"m32":[4,35.85,1.12],"m33":[4,37.27,1.07],"m34":[5,0.3,1.18],"m35":[5,1.78,1.14],"m36":[5,3.22,1.06],"m37":[5,4.58,1.07],"m38":[5,5.95,1.07],"m39":[5,7.32,1.1],"m40":[5,8.72,0.68],"m41":[5,9.7,1.06],"m42":[5,11.06,1.11],"m43":[5,12.47,1.09],"m44":[5,13.86,1.08],"m45":[5,15.24,1.1],"m46":[5,16.64,1.08],"m47":[5,18.02,1.05],"m48":[5,19.37,1.08],"m49":[5,20.75,1.05],"m50":[5,22.1,0.8],"m51":[5,23.2,1.11],"m52":[5,24.61,1.14],"m53":[5,26.05,1.16],"m54":[5,27.51,1.14],"m55":[5,28.95,1.18],"m56":[5,30.43,1.11],"m57":[5,31.84,1.15],"m58":[5,33.29,1.13],"m59":[5,34.72,1.16],"m60":[5,36.18,0.73],"m61":[5,37.21,1.03],"m62":[5,38.54,1.06],"m63":[5,39.9,1.08],"m64":[5,41.28,1.08],"m65":[5,42.66,1.08],"m66":[5,44.04,1.06],"m67":[6,0.3,1.06],"m68":[6,1.66,1.14],"m69":[6,3.1,0.99],"m70":[6,4.39,0.73],"m71":[6,5.42,1.07],"m72":[6,6.79,1.1],"m73":[6,8.19,1.06],"m74":[6,9.55,1.13],"m75":[6,10.98,1.09],"m76":[6,12.37,1.07],"m77":[6,13.74,1.07],"m78":[6,15.11,1.08],"m79":[6,16.49,1.07],"m80":[6,17.86,0.75],"m81":[6,18.91,1.01],"m82":[6,20.22,1.07],"m83":[6,21.59,1.04],"m84":[6,22.93,1.07],"m85":[6,24.3,1.14],"m86":[6,25.74,1.04],"m87":[6,27.08,1.06],"m88":[6,28.44,1.05],"m89":[6,29.79,1.12],"m90":[6,31.21,0.66],"m91":[6,32.17,0.97],"m92":[6,33.44,1.02],"m93":[6,34.76,1.03],"m94":[6,36.09,1.06],"m95":[6,37.45,1.06],"m96":[6,38.81,1.0],"m97":[6,40.11,1.05],"m98":[6,41.46,1.0],"m99":[6,42.76,1.04],"vm1":[7,0.3,0.83],"vm2":[7,1.43,0.89],"vm3":[7,2.62,0.86],"vm4":[7,3.78,0.83],"vm5":[7,4.91,0.74],"vm6":[7,5.95,0.78],"vm7":[7,7.03,0.83],"vm8":[7,8.16,0.77],"vm9":[7,9.23,0.7],"vm10":[7,10.23,0.81],"vm11":[7,11.34,0.92],"vm12":[7,12.56,0.95],"vm13":[7,13.81,1.01],"vm14":[7,15.12,1.05],"vm15":[7,16.47,1.06],"vm16":[7,17.83,1.06],"vm17":[7,19.19,1.03],"vm18":[7,20.52,1.0],"vm19":[7,21.82,1.01],"vm20":[7,23.13,0.79],"vm30":[7,24.22,0.83],"vm40":[7,25.35,0.84],"vm50":[7,26.49,0.88],"vm60":[7,27.67,0.86],"vm70":[7,28.83,0.87],"vm80":[7,30.0,0.81],"vm90":[7,31.11,0.81],"k1":[8,0.3,0.65],"k2":[8,1.25,0.73],"k3":[8,2.28,1.01],"k4":[8,3.59,1.05],"k5":[8,4.94,1.12],"k6":[8,6.36,1.01],"k7":[8,7.67,1.08],"k8":[8,9.05,1.07],"k9":[8,10.42,1.02],"k10":[8,11.74,1.06],"k11":[8,13.1,1.16],"k12":[8,14.56,1.24],"k13":[8,16.1,1.3],"k14":[8,17.7,1.3],"k15":[8,19.3,1.37],"k16":[8,20.97,1.29],"k17":[8,22.56,1.34],"k18":[8,24.2,1.33],"k19":[8,25.83,1.28],"k20":[8,27.41,1.08],"k21":[8,28.79,1.39],"k22":[8,30.48,1.4],"k23":[8,32.18,1.47],"k24":[8,33.95,1.5],"k25":[8,35.75,1.5],"k26":[8,37.55,1.45],"k27":[8,39.3,1.48],"k28":[8,41.08,1.47],"k29":[8,42.85,1.5],"k30":[8,44.65,1.14],"k31":[8,46.09,1.47],"k32":[8,47.86,1.5],"k33":[8,49.66,1.57],"k34":[9,0.3,1.64],"k35":[9,2.24,1.55],"k36":[9,4.09,1.51],"k37":[9,5.9,1.51],"k38":[9,7.71,1.56],"k39":[9,9.57,1.56],"k40":[9,11.43,1.09],"k41":[9,12.82,1.49],"k42":[9,14.61,1.47],"k43":[9,16.38,1.54],"k44":[9,18.22,1.6],"k45":[9,20.12,1.48],"k46":[9,21.9,1.51],"k47":[9,23.71,1.52],"k48":[9,25.53,1.53],"k49":[9,27.36,1.52],"k50":[9,29.18,1.17],"k51":[9,30.65,1.48],"k52":[9,32.43,1.53],"k53":[9,34.26,1.5],"k54":[9,36.06,1.62],"k55":[9,37.98,1.54],"k56":[9,39.82,1.59],"k57":[9,41.71,1.56],"k58":[9,43.57,1.57],"k59":[9,45.44,1.59],"k60":[9,47.33,1.11],"k61":[9,48.74,1.44],"k62":[9,50.48,1.45],"k63":[9,52.23,1.49],"k64":[9,54.02,1.57],"k65":[9,55.89,1.5],"k66":[9,57.69,1.53],"k67":[10,0.3,1.58],"k68":[10,2.18,1.52],"k69":[10,4.0,1.49],"k70":[10,5.79,1.07],"k71":[10,7.16,1.45],"k72":[10,8.91,1.46],"k73":[10,10.67,1.5],"k74":[10,12.47,1.56],"k75":[10,14.33,1.56],"k76":[10,16.19,1.49],"k77":[10,17.98,1.48],"k78":[10,19.76,1.47],"k79":[10,21.53,1.52],"k80":[10,23.35,1.08],"k81":[10,24.73,1.37],"k82":[10,26.4,1.41],"k83":[10,28.11,1.51],"k84":[10,29.92,1.49],"k85":[10,31.71,1.48],"k86":[10,33.49,1.44],"k87":[10,35.23,1.51],"k88":[10,37.04,1.43],"k89":[10,38.77,1.48],"k90":[10,40.55,1.03],"k91":[10,41.88,1.35],"k92":[10,43.53,1.36],"k93":[10,45.19,1.45],"k94":[10,46.94,1.52],"k95":[10,48.76,1.49],"k96":[10,50.55,1.44],"k97":[10,52.29,1.48],"k98":[10,54.07,1.44],"k99":[10,55.81,1.5],"vk1":[11,0.3,1.19],"vk2":[11,1.79,1.28],"vk3":[11,3.37,1.2],"vk4":[11,4.87,1.23],"vk5":[11,6.4,1.18],"vk6":[11,7.88,1.19],"vk7":[11,9.37,1.26],"vk8":[11,10.93,1.17],"vk9":[11,12.4,1.16],"vk10":[11,13.86,1.2],"vk11":[11,15.36,1.32],"vk12":[11,16.98,1.34],"vk13":[11,18.62,1.37],"vk14":[11,20.29,1.42],"vk15":[11,22.01,1.4],"vk16":[11,23.71,1.39],"vk17":[11,25.4,1.43],"vk18":[11,27.13,1.38],"vk19":[11,28.81,1.41],"vk20":[11,30.52,1.2],"vk30":[11,32.02,1.18],"vk40":[11,33.5,1.21],"vk50":[11,35.01,1.21],"vk60":[11,36.52,1.17],"vk70":[11,37.99,1.21],"vk80":[11,39.5,1.16],"vk90":[11,40.96,1.22],"h1":[12,0.3,0.56],"h2":[12,1.16,0.74],"h3":[12,2.2,0.94],"h4":[12,3.44,0.88],"h5":[12,4.62,0.95],"h6":[12,5.87,0.86],"h7":[12,7.03,0.88],"h8":[12,8.21,0.98],"h9":[12,9.49,0.84],"vh1":[12,10.63,0.64],"vh2":[12,11.57,0.88],"vh3":[12,12.75,0.99],"vh4":[12,14.04,1.04],"vh5":[12,15.38,1.03],"vh6":[12,16.71,0.95],"vh7":[12,17.96,0.97],"vh8":[12,19.23,1.04],"vh9":[12,20.57,0.95],"mil1":[12,21.82,0.72],"mil2":[12,22.84,0.93],"mil3":[12,24.07,1.07],"mil4":[12,25.44,1.02],"mil5":[12,26.76,1.12],"mil6":[12,28.18,1.04],"mil7":[12,29.52,1.07],"mil8":[12,30.89,1.07],"mil9":[12,32.26,0.98],"mil10":[12,33.54,1.01],"mil11":[12,34.85,1.17],"mil12":[12,36.32,1.23],"mil13":[12,37.85,1.34],"mil14":[12,39.49,1.29],"p_month":[13,0.3,0.83],"p_week":[13,1.43,0.92],"p_day":[13,2.65,0.64],"p_hour":[13,3.59,0.7],"p_min":[13,4.59,0.72],"p_sec":[13,5.61,0.75],"s_month":[13,6.66,0.93],"s_week":[13,7.89,0.97],"s_day":[13,9.16,0.8],"s_hour":[13,10.26,0.91],"s_min":[13,11.47,0.92],"s_sec":[13,12.69,0.97],"left":[13,13.96,1.17],"since":[13,15.43,2.09],"since1":[13,17.82,1.96],"o0":[13,20.08,1.15],"o1":[13,21.53,1.56],"i1":[14,0.3,1.27],"i2":[14,1.87,1.67],"i3":[14,3.84,1.51],"o2":[14,5.65,2.38],"o3":[14,8.33,1.79],"o4":[14,10.42,2.04],"o5":[14,12.76,2.14],"o6":[14,15.2,1.97],"ten":[14,17.47,2.04],"world":[14,19.81,1.75],"today":[14,21.86,2.72],"fin":[14,24.88,2.68],"bride":[14,27.86,0.75],"g60":[15,0.3,4.54],"g10":[15,5.14,4.08],"bull":[15,9.52,1.88],"near":[15,11.7,1.87],"early":[15,13.87,2.22],"late":[15,16.39,2.5],"shut":[15,19.19,2.76],"lastb":[15,22.25,3.03],"kid":[16,0.3,3.6],"kid2":[16,4.2,0.75],"groom":[17,0.3,1.11],"b0":[18,0.3,2.45],"b1":[18,3.05,3.09],"b2":[18,6.44,2.23],"b3":[18,8.97,3.47],"b4":[18,12.74,2.26],"b5":[18,15.3,2.48],"b6":[18,18.08,2.97],"b7":[18,21.35,3.08],"b8":[18,24.73,5.63],"b9":[18,30.66,2.78],"b10":[19,0.3,3.78],"b11":[19,4.38,2.72],"b12":[19,7.4,1.98],"b13":[19,9.68,3.19],"b14":[19,13.17,2.59],"b15":[19,16.06,2.79],"b16":[19,19.15,2.16],"b17":[19,21.61,2.66],"b18":[19,24.57,3.73],"b19":[20,0.3,2.54],"b20":[20,3.14,3.08],"b21":[20,6.52,2.23],"b22":[20,9.05,3.5],"b23":[20,12.85,5.17],"b24":[20,18.32,2.4],"b25":[20,21.02,3.08],"b26":[20,24.4,3.05],"b27":[20,27.75,3.67],"t_month":[21,0.3,0.81],"t_week":[21,1.41,0.8],"t_day":[21,2.51,0.7],"t_hour":[21,3.51,0.82],"t_min":[21,4.63,0.92],"t_sec":[21,5.85,0.96]};
+const files=new Map;let talkNo=0,playing=[];
+function file(g){let p=files.get(g);if(p)files.delete(g);else{p=fetch('v/'+String(g).padStart(2,'0')+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>{ac??=new AudioContext;return ac.decodeAudioData(b)});p.catch(()=>files.delete(g))}
+ files.set(g,p);if(files.size>12)files.delete(files.keys().next().value);return p}
+const hush=()=>{talkNo++;playing.forEach(n=>{try{n.stop()}catch(e){}});playing=[]};
+async function talk(ids,done){hush();const me=talkNo;ids=ids.filter(i=>V[i]);if(S.mute||!ids.length){done?.();return}
+ try{ac??=new AudioContext;ac.resume();try{navigator.audioSession.type='playback'}catch(e){}
+  const bufs=await Promise.all(ids.map(i=>file(V[i][0])));if(me!==talkNo)return;
+  let t=ac.currentTime+.25;ids.forEach((id,k)=>{const[,o,l]=V[id],b=bufs[k],d=b.getChannelData(0),r=b.sampleRate;
+   let a=Math.max(0,Math.floor((o-.1)*r)),z=Math.min(d.length,Math.floor((o+l+.1)*r));while(a<z&&Math.abs(d[a])<.012)a++;while(z>a&&Math.abs(d[z-1])<.012)z--;
+   const n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);const s=Math.max(0,a/r-.015),len=z/r-s+.03;n.start(t,s,len);playing.push(n);
+   const num=x=>/^(v?[fmkh]|mil)\d/.test(x||'');t+=len+(num(id)||id==='left'||id==='since'?.02:.3)});
+  setTimeout(()=>{if(me===talkNo)done?.()},(t-ac.currentTime)*1e3)
+ }catch(e){if(me===talkNo)done?.()}}
+const joins=n=>n<=20||n%10===0,fem={hour:1,min:1,sec:1};
+function numIds(n,g){const M=Math.floor(n/1e6),t=Math.floor(n%1e6/1e3),r=n%1e3,o=[];if(M)o.push('mil'+M);
+ if(t){const h=Math.floor(t/100),q=t%100;if(h)o.push('h'+h);o.push(q?(h&&joins(q)?'vk':'k')+q:'k1')}
+ if(r){const h=Math.floor(r/100),q=r%100;if(h)o.push((o.length&&!q?'vh':'h')+h);if(q)o.push((o.length&&joins(q)?'v':'')+g+q)}return o}
+const amount=(n,u)=>n===1?['s_'+u]:n===2?['t_'+u]:[...numIds(n,fem[u]?'f':'m'),'p_'+u];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* a zero count is spoken in the next smaller unit */
+function now1(){const k=Object.keys(U);let i=k.indexOf(S.unit);while(i<5&&value(k[i])===0)i++;return[value(k[i]),k[i]]}
+const preload=()=>{const[v,u]=now1();for(const g of new Set([...amount(v,u),'left','i1'].filter(i=>V[i]).map(i=>V[i][0])))file(g).catch(()=>{})};
+let hide;function say(t,ids,done){$('say').textContent=t;$('say').classList.add('on');clearTimeout(hide);
+ const wait=()=>{clearTimeout(hide);hide=setTimeout(()=>$('say').classList.remove('on'),2500)};hide=setTimeout(()=>$('say').classList.remove('on'),20000);
+ if(S.mute||!ids?.length){clearTimeout(hide);hide=setTimeout(()=>$('say').classList.remove('on'),Math.max(4500,t.length*85));done?.()}else talk(ids,()=>{wait();done?.()})}
+$('say').onclick=()=>$('say').classList.remove('on');
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],going=0;
+function boom(x,y,n=70){if(calm)return;cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=3+Math.random()*10;P.push({x,y,a:Math.cos(a)*v,b:Math.sin(a)*v-5,r:4+Math.random()*7,s:Math.random()*6,c:['#ff5568','#ffd23f','#fff','#38b7e8','#52b68a','#ff8a1f'][i%6],l:90})}if(!going){going=1;requestAnimationFrame(draw)}}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.a;p.y+=p.b;p.b+=.3;p.a*=.98;p.s+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.s);cx.globalAlpha=Math.min(1,p.l/25);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/3,p.r,p.r*.66);cx.restore()}if(P.length)requestAnimationFrame(draw);else going=0}
+
+/* kid measures */
+const sats=()=>{let c=0;for(let d=dn(new Date())+1;d<=WED;d++)if(new Date(d*DAY).getUTCDay()===6)c++;return c};
+const K=[
+[()=>days(),'לילות לישון','<path d="M40 6A26 26 0 1 0 56 42 22 22 0 0 1 40 6z" fill="#27397a"/>'],
+[()=>days()*2,'פעמים לצחצח שיניים','<path d="M8 54L44 18" stroke="#ff5568" stroke-width="9" stroke-linecap="round"/><path d="M34 14l14 14 8-8L42 6z" fill="#fff"/><path d="M40 20l8 8" stroke="#38b7e8" stroke-width="4"/>'],
+[sats,'שבתות','<path d="M14 28h11v28H14zM39 28h11v28H39z" fill="#fff"/><path d="M19.5 6q9 11 0 18-9-7 0-18zM44.5 6q9 11 0 18-9-7 0-18z" fill="#ff5568"/><path d="M8 54h48v5H8z" fill="#3a0f33"/>'],
+[()=>Math.max(0,left())/12e5,'פרקים של 20 דקות, ברצף','<rect x="4" y="16" width="56" height="38" rx="6" fill="#3a0f33"/><rect x="10" y="22" width="44" height="26" fill="#38b7e8"/><path d="M27 28v14l12-7z" fill="#fff"/><path d="M22 4l10 12L42 4" stroke="#3a0f33" stroke-width="4" fill="none"/>'],
+[()=>Math.max(0,left())/54e5,'משחקי כדורגל בלי הפסקה','<circle cx="32" cy="32" r="27" fill="#fff" stroke="#3a0f33" stroke-width="4"/><path d="M32 21l11 8-4 12H25l-4-12z" fill="#3a0f33"/><path d="M32 21V6M43 29l14-5M39 41l8 12M25 41l-8 12M21 29L7 24" stroke="#3a0f33" stroke-width="4"/>'],
+[()=>Math.round(Math.max(0,left())/6e4*90/1e5)*1e5,'דפיקות לב, בערך','<path d="M32 58C-8 32 8 4 32 20 56 4 72 32 32 58z" fill="#ff5568"/>']];
+$('kidlist').innerHTML=K.map(k=>`<li><svg viewBox="0 0 64 64" aria-hidden="true">${k[2]}</svg><b></b><span>${k[1]}</span></li>`).join('');
+const KB=[...document.querySelectorAll('.kid b')];
+
+/* milestones */
+const M=[['10 מיליון שניות',1e10],['200,000 דקות',12e9],['100,000 דקות',6e9],['1,000 שעות',36e8],['מיליון שניות',1e9],['10,000 דקות',6e8],['1,000 דקות',6e7],['100 ימים',100*DAY,1],['50 ימים',50*DAY,1],['10 ימים',10*DAY,1]].sort((a,b)=>b[1]-a[1]);
+function miles(){let next=0;$('miles').innerHTML=M.map(m=>{const at=m[2]?new Date(2027,5,7-m[1]/DAY):new Date(target()-m[1]),done=m[2]?dn(at)<dn(new Date()):at<Date.now(),n=!done&&!next++;
+ const w=at.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+(m[2]?'':' בשעה '+at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}));
+ return`<li class="${done?'done':n?'next':''}"><b>${m[0]}</b><span>${n?'הבא בתור: ':done?'כבר עבר: ':''}${w}</span></li>`}).join('')}
+
+/* balloons */
+const T=['לצייר את טל וטל מתחת לחופה.','לבחור שיר אחד שחייבים לרקוד איתו בחתונה.','להמציא ריקוד עם שלוש תנועות.','להתאמן על "מזל טוב!" בקול הכי חזק שלך.','לשאול את אבא או אמא איך הם הכירו.','להקליט ברכה קצרה לטל ולטל.','ללכת מהסלון למטבח כמו חתן חגיגי.','לנחש כמה אנשים יבואו לחתונה, ולרשום.','חידה: קוראים טל, ומגיעים שניים. מי אלה? החתן והכלה!','לספר למישהו משהו מצחיק על דודה טל.','לעשות פרצוף לתמונה. עכשיו עוד אחד, יותר מוזר.','לתת חיבוק למי שהכי קרוב אליך עכשיו.','לבנות חופה מכריות ושמיכה.','לתכנן את העוגה הכי גבוהה בעולם ולצייר אותה.','ללמוד להגיד "מזל טוב" בשפה אחרת.','לקפוץ 10 פעמים, אחת לכל אצבע.','להכין הזמנה לחתונה בשביל בובה.','לשאול את סבא או סבתא על החתונה שלהם.','להתאמן על מחיאות כפיים בקצב, מהר ואז לאט.','לחשוב על מתנה שלא קונים בכסף.','לכתוב או לצייר ברכה לטל ולטל.','לרקוד שיר שלם בלי לעצור.','למצוא בבית שלושה דברים לבנים, כמו שמלת כלה.','חידה: מה עולה לשמיים וקשור בחוט? הבלון שהרגע פוצצת!','להחליט: איזה טעם יהיה לעוגה?','להתקשר לדודה טל ולהגיד לה כמה ימים נשארו.','לצלם תמונה מצחיקה ולשלוח לטל ולטל.','לעמוד ישר כמו חתן בלי לצחוק 20 שניות.'];
+const C=['#ff7a88','#ffd23f','#5fc8ec','#ff9d45','#7ecfa4','#f4a3d0','#ff7a88'];
+function wall(){const t=dn(new Date());let h='',cur=-1;for(let d=START;d<=WED;d++){const x=new Date(d*DAY),m=x.getUTCMonth();if(m!==cur){h+=(cur<0?'':'</div></div>')+`<div class="month" style="--c:${C[(m+1)%12]}"><h3>${x.toLocaleDateString('he-IL',{month:'long',timeZone:'UTC'})}</h3><div class="bal">`;cur=m}
+ const p=S.pop.includes(d),n=WED-d;h+=`<button data-d="${d}" class="${p?'pop':d===t?'today':''}" aria-label="${n?'נשארו '+n+' ימים':'יום החתונה'}${p?', פוצץ':''}">${n||'♥'}</button>`}$('wall').innerHTML=h+'</div></div>'}
+$('wall').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d,was=S.pop.includes(d);
+ if(d>dn(new Date())){tone(180,0,.12);say('הבלון הזה ייפתח ב-'+new Date(d*DAY).toLocaleDateString('he-IL',{day:'numeric',month:'long',timeZone:'UTC'})+'.',['shut']);return}
+ if(!was){S.pop.push(d);save();const r=b.getBoundingClientRect();boom(r.x+22,r.y+22);popS();b.className='pop'}
+ say(d===WED?'זה הבלון האחרון. מזל טוב, טל וטל!':T[(d-START)%T.length],[d===WED?'lastb':'b'+(d-START)%T.length])};
+
+/* ask */
+const since=s=>s<60?[Math.max(1,s),'sec']:s<3600?[Math.floor(s/60),'min']:s<86400?[Math.floor(s/3600),'hour']:[Math.floor(s/86400),'day'];
+function askLine(){const t=dn(new Date());$('asked').textContent=S.askDay===t&&S.asks?(S.asks===1?'שאלת היום פעם אחת':'שאלת היום '+fmt(S.asks)+' פעמים'):''}
+$('ask').onclick=e=>{const t=dn(new Date()),now=Date.now();if(S.askDay!==t){S.askDay=t;S.asks=0}S.asks++;
+ const hi=S.name?S.name+', ':'';let m,ids;
+ if(left()<=0){m=hi+'זהו, הם כבר התחתנו! מזל טוב!';ids=['fin']}
+ else{const[v,u]=now1();m=hi+(v===1?'עוד ':'נשארו עוד ')+say1(v,u)+'.';ids=[pick(S.asks>1?['i1','i2','i3']:['i1','i3']),...(days()===0?['today']:[]),...(v===1?[]:['left']),...amount(v,u)];
+  if(S.last){const[n,q]=since(Math.floor((now-S.last)/1e3)),one=n===1;m+=(one?' מאז ששאלת קודם '+(fem[q]?'עברה ':'עבר '):' מאז ששאלת קודם עברו ')+say1(n,q)+'.';if(!one||fem[q])ids.push(one?'since1':'since',...amount(n,q))}
+  if(S.asks===10){m+=' וזאת כבר הפעם העשירית היום!';ids.push('ten')}else if(S.asks%25===0){m+=' שיא עולם בשאלות!';ids.push('world')}else if(S.asks<2||S.asks%3===0)ids.push(pick(['o0','o1','o2','o3','o4','o5','o6']))}
+ S.last=now;save();askLine();const r=$('ask').getBoundingClientRect();boom(r.x+r.width/2,r.y,S.asks%10?45:160);S.asks%10?tone(520,0,.18,'triangle',900):tada();say(m,ids)};
+const tap=(id,f)=>{const el=$(id),go=()=>{el.classList.remove('hop');el.getBoundingClientRect();el.classList.add('hop');tone(600,0,.15,'triangle',1100);say(...f())};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}};
+tap('bride',()=>['אני טל!',['bride']]);tap('groom',()=>['גם אני טל!',['groom']]);tap('kid',()=>left()>0?['אני בדרך! כל יום אני מתקרב עוד קצת לחופה!',['kid']]:['הגעתי!',['kid2']]);
+
+/* minute game */
+let g=0,goal=60;$('starts').onclick=e=>{const s=e.target.dataset.s;if(!s)return;goal=+s;$('say').classList.remove('on');$('starts').hidden=true;$('res').textContent='מוכנים?';const go=()=>{g=performance.now();$('stops').hidden=false;$('game').classList.add('run');$('res').textContent='ששש... סופרים בלב';tone(880);$('stop').focus()};talk(['g'+goal],go)};
+$('stop').onclick=()=>{const s=(performance.now()-g)/1e3,off=Math.abs(s-goal),f=off.toFixed(1);$('starts').hidden=false;$('stops').hidden=true;$('game').classList.remove('run');
+ let m=off<.05?'בול! מדויק לגמרי.':`עצרת אחרי ${s.toFixed(1)} שניות. ${s<goal?'מוקדם':'מאוחר'} ב-${f} שניות.`;
+ if(goal===60){if(S.best===null||off<S.best){S.best=off;m+=' זה השיא שלך!';save()}else m+=` השיא שלך: טעות של ${S.best.toFixed(1)}.`}
+ if(off<goal*.08){tada();boom(innerWidth/2,innerHeight/2,130)}else tone(300,0,.3);$('res').textContent=m;talk([off<goal*.02?'bull':off<goal*.08?'near':s<goal?'early':'late'])};
+
+/* unit buttons and clock */
+$('chips').innerHTML=Object.keys(U).map(u=>`<button data-u="${u}">${U[u][0]}</button>`).join('');
+const press=()=>document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.unit));
+$('chips').onclick=e=>{const u=e.target.dataset.u;if(!u)return;S.unit=u;save();press();tone(660);tick();if(left()>0){$('say').classList.remove('on');const[v,x]=now1();talk(amount(v,x))}};
+function place(){const w=$('way'),all=target()-START*DAY,p=Math.min(1,Math.max(0,1-left()/all)),q=w.getPointAtLength(w.getTotalLength()*p*.94);$('boy').setAttribute('transform',`translate(${q.x} ${q.y}) scale(${1-.45*p})`);
+ const n=new Date(),h=n.getHours()+n.getMinutes()/60;root.dataset.sky=h<5||h>=19.5?'night':h<8?'dawn':h<16.5?'day':'dusk';const t=h>=5&&h<19.5?(h-5)/14.5:((h-19.5+24)%24)/9.5;$('orb').setAttribute('cx',1010-420*t);$('orb').setAttribute('cy',100-45*Math.sin(t*Math.PI))}
+let over=null,lastMin=-1,lastDay=-1;const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+function tick(){const ms=left(),d=days(),now=new Date(),fin=ms<=0;
+ if(fin!==over){if(fin){if(over===false){tada();boom(innerWidth/2,innerHeight/3,260)}}$('chips').hidden=fin;$('num').classList.toggle('word',fin);over=fin}
+ let txt;if(fin){txt='מזל טוב!';put($('unit'),'טל וטל התחתנו');put($('exact'),'')}
+ else{const v=value(S.unit);txt=fmt(v);put($('unit'),U[S.unit][v===1?1:0]);
+  const[m,r]=months(now,target()),D=Math.floor(r/DAY),s=Math.floor(r/1e3)%86400;
+  put($('exact'),'בדיוק: '+list([[m,'month'],[D,'day'],[Math.floor(s/3600),'hour'],[Math.floor(s/60)%60,'min'],[s%60,'sec']].filter((x,i)=>x[0]||i===4).map(x=>say1(...x))))}
+ put($('num'),txt);$('num').style.setProperty('--n',Math.max(4,txt.length));
+ put($('title'),d===0&&!fin?'היום החתונה של טל וטל!':'החתונה של טל וטל');
+ K.forEach((k,i)=>put(KB[i],fmt(k[0]())));
+ const mi=Math.floor(Date.now()/6e4);if(mi!==lastMin){lastMin=mi;place();miles();preload()}
+ if(dn(now)!==lastDay){lastDay=dn(now);wall();askLine()}}
+
+$('name').value=S.name;$('time').value=S.time;
+$('name').oninput=e=>{S.name=e.target.value.trim();save()};
+$('time').oninput=e=>{if(e.target.value){S.time=e.target.value;save();lastMin=-1;tick()}};
+const mute=()=>{$('mute').textContent=S.mute?'להפעיל קול וצלילים':'להשתיק קול וצלילים'};$('mute').removeAttribute('aria-pressed');$('mute').onclick=()=>{S.mute=!S.mute;if(S.mute)hush();save();mute()};
+mute();press();tick();setInterval(tick,250);
+}</script></body></html>
